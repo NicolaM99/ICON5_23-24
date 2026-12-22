@@ -29,4 +29,4 @@ jobs:
           pip install -r reproducible_experiments/requirements.txt
 
       - name: Run reproducibility and no-leakage test suite
-        run: pytest -v reproducible_experiments/tests/test_no_leakage.py
+        run: python -m pytest -v reproducible_experiments/tests/test_no_leakage.py
