@@ -1,168 +1,47 @@
-# Progetto Esame ICON5_23-24
----
+![Heart Disease Analysis — Supervised classification and probabilistic modeling](docs/assets/cover.png)
 
-# Heart Disease Analysis - ICON5_23-24
+# Heart Disease Analysis (`ICON5_23-24`)
 
-**Componenti del gruppo**
-- Nicola Mastromarino Matricola: 757709, n.mastromarino5@studenti.uniba.it
+Academic Machine Learning and Knowledge Engineering coursework project (*Ingegneria della Conoscenza*, Academic Year 2023–2024, University of Bari Aldo Moro) exploring tabular classification, unsupervised clustering, and Bayesian network modeling on the UCI Cleveland Heart Disease dataset.
 
-**Link GitHub:** [https://github.com/NicolaM99/ICON5_23-24](https://github.com/NicolaM99/ICON5_23-24)
-
-**Anno Accademico:** 2023-2024
+[Experiment Notebook](HeartDiseaseAnalysis/HeartDiseaseAnalysis.ipynb) · [Original Report (PDF, Italian)](HeartDiseaseAnalysis/Documentazione.pdf) · [Detailed Notes (Italian)](HeartDiseaseAnalysis/documentazione.md) · [Recorded Figures](HeartDiseaseAnalysis/img)
 
 ---
 
-## Indice
+## Overview
 
-1. **[Introduzione](#1-introduzione)**
-   - [1.1 Scopo del Progetto](#11-scopo-del-progetto)
-   - [1.2 Obiettivi](#12-obiettivi)
-   - [1.3 Struttura del Documento](#13-struttura-del-documento)
-   
-2. **[Specifiche Tecniche](#2-specifiche-tecniche)**
-   - [2.1 Requisiti Funzionali](#21-requisiti-funzionali)
-   - [2.2 Ambiente di Sviluppo](#22-ambiente-di-sviluppo)
-   - [2.3 Librerie e Strumenti Utilizzati](#23-librerie-e-strumenti-utilizzati)
-
-3. **[Fondamenti Teorici](#3-fondamenti-teorici)**
-
-4. **[Preparazione dei Dati](#4-preparazione-dei-dati)**
-
-5. **[Ingegneria delle Caratteristiche](#5-ingegneria-delle-caratteristiche)**
-
-6. **[Modelli di Apprendimento Automatico](#6-modelli-di-apprendimento-automatico)**
-
-7. **[Gestione dello Sbilanciamento dei Dati](#7-gestione-dello-sbilanciamento-dei-dati)**
-
-8. **[Clustering e Analisi Esplorativa](#8-clustering-e-analisi-esplorativa)**
-
-9. **[Modelli di Insieme](#9-modelli-di-insieme)**
-
-10. **[Rete Bayesiana](#10-rete-bayesiana)**
-
-11. **[Risultati e Discussione](#11-risultati-e-discussione)**
-
-12. **[Riferimenti](#12-riferimenti)**
+Developed by **Nicola Mastromarino**, this educational study investigates classical supervised learning, class-imbalance resampling, exploratory clustering, and probabilistic graphical models on clinical tabular attributes from the public **UCI Cleveland Heart Disease** dataset (`303` raw records; `297` complete cases after dropping `6` rows with missing `?` values: `160` negative, `137` positive).
 
 ---
 
-### Abstract
+## Methods Explored
 
-Questo progetto analizza e prevede il rischio di malattie cardiache utilizzando tecniche avanzate di apprendimento automatico e modellazione probabilistica. Il sistema affronta diverse sfide riguardanti il preprocessing dei dati, l'ingegneria delle caratteristiche e la gestione dello sbilanciamento delle classi. Include tecniche di classificazione, clustering e inferenze probabilistiche con reti bayesiane.
-
----
-
-## 1. Introduzione
-
-### 1.1. Scopo del Progetto
-
-L'obiettivo è migliorare la capacità predittiva riguardante le malattie cardiache utilizzando tecniche di apprendimento automatico e modellazione probabilistica su un dataset specifico. Il progetto mira a sviluppare un sistema predittivo per supportare decisioni cliniche.
-
-### 1.2. Obiettivi
-
-- Caricamento e preprocessing dei dati.
-- Creazione di caratteristiche polinomiali e selezione delle caratteristiche più rilevanti.
-- Implementazione di vari modelli di classificazione ottimizzati.
-- Gestione dello sbilanciamento dei dati con SMOTE.
-- Applicazione di clustering e reti bayesiane per inferenze probabilistiche.
-
-### 1.3. Struttura del Documento
-
-Il documento è suddiviso in sezioni che coprono le fasi di preprocessing, ingegneria delle caratteristiche, modellazione, clustering, e reti bayesiane.
+- **Feature Preprocessing & Selection:** Z-score standardization (`StandardScaler`), degree-2 polynomial feature expansion (`13 -> 104` features), and Recursive Feature Elimination (`RFE` with a Random Forest estimator selecting `10` features).
+- **Supervised Classifiers & Ensembles:** Gaussian Naive Bayes, k-Nearest Neighbors (`k-NN`), Decision Tree, Random Forest, XGBoost, `GridSearchCV` hyperparameter tuning, `SMOTE` oversampling (`imblearn.pipeline.Pipeline`), and a Soft Voting ensemble (`RF + k-NN + XGBoost`).
+- **Unsupervised Clustering:** `K-Means` (`k = 3`, Elbow WCSS analysis) and `DBSCAN` (`eps = 0.5`, `min_samples = 5`) visualized over 2D PCA projections.
+- **Probabilistic Graphical Modeling:** Directed Acyclic Graph (DAG) parameter estimation and `VariableElimination` inference via `pgmpy`.
 
 ---
 
-## 2. Specifiche Tecniche
+## Reproduction
 
-### 2.1. Requisiti Funzionali
+```bash
+git clone https://github.com/NicolaM99/ICON5_23-24.git
+cd ICON5_23-24/HeartDiseaseAnalysis
+python -m venv .venv
+# Activate the virtual environment, then install dependencies:
+pip install -r requirements.txt
+jupyter notebook HeartDiseaseAnalysis.ipynb
+```
 
-Il sistema deve:
-- Eseguire preprocessing dei dati.
-- Applicare tecniche di ingegneria delle caratteristiche.
-- Implementare modelli di classificazione e ottimizzazione degli iperparametri.
-- Gestire sbilanciamenti delle classi.
-
-### 2.2. Ambiente di Sviluppo
-
-- **Linguaggio:** Python 3.x
-- **IDE:** PyCharm
-- **Librerie:** Pandas, Scikit-learn, XGBoost, Imbalanced-learn, Matplotlib, Seaborn, pgmpy
-
-### 2.3. Librerie e Strumenti Utilizzati
-
-- **Pandas** per gestione dei dati.
-- **Scikit-learn** per preprocessing e modelli di machine learning.
-- **XGBoost** per boosting.
-- **Imbalanced-learn** per bilanciare i dati.
-- **pgmpy** per reti bayesiane.
+*Note: `jupyter` must be installed in the environment, and package names in [`HeartDiseaseAnalysis/requirements.txt`](HeartDiseaseAnalysis/requirements.txt) are unpinned (modern `pgmpy` and `imbalanced-learn` releases may require version alignment with `scikit-learn`).*
 
 ---
 
-## 3. Fondamenti Teorici
+## Methodological Caveats & Responsible Use
 
-Il progetto applica tecniche di apprendimento supervisionato, non supervisionato, e reti bayesiane per modellare le relazioni tra variabili.
+A review of [`HeartDiseaseAnalysis.ipynb`](HeartDiseaseAnalysis/HeartDiseaseAnalysis.ipynb) highlights key educational caveats to consider before interpreting the recorded holdout accuracies (`0.717`–`0.867` on the 60-sample test split):
 
----
-
-## 4. Preparazione dei Dati
-
-Viene effettuata una pre-elaborazione completa del dataset, includendo gestione dei valori mancanti, normalizzazione, e trasformazione delle variabili target.
-
----
-
-## 5. Ingegneria delle Caratteristiche
-
-Il sistema genera caratteristiche polinomiali e utilizza tecniche come l'Eliminazione Ricorsiva delle Caratteristiche (RFE) per migliorare le prestazioni dei modelli.
-
----
-
-## 6. Modelli di Apprendimento Automatico
-
-Sono stati implementati diversi modelli di classificazione, tra cui Random Forest, k-NN, XGBoost, Decision Tree, e Naive Bayes, ottimizzati con GridSearchCV.
-
----
-
-## 7. Gestione dello Sbilanciamento dei Dati
-
-Il sistema utilizza SMOTE per bilanciare le classi del dataset e migliorare la capacità del modello di predire correttamente la classe minoritaria.
-
----
-
-## 8. Clustering e Analisi Esplorativa
-
-Sono stati utilizzati algoritmi come K-means e DBSCAN per identificare gruppi di pazienti con caratteristiche simili.
-
----
-
-## 9. Modelli di Insieme
-
-Un Voting Classifier combina diversi modelli per migliorare la robustezza e le prestazioni complessive del sistema.
-
----
-
-## 10. Rete Bayesiana
-
-La rete bayesiana costruita permette di modellare le relazioni probabilistiche tra variabili cliniche e di effettuare inferenze.
-
----
-
-## 11. Risultati e Discussione
-
-### 11.1. Sommario dei Risultati
-
-I modelli sviluppati hanno ottenuto risultati robusti, con l'uso di SMOTE e delle tecniche di ingegneria delle caratteristiche che ha migliorato le predizioni.
-
-### 11.2. Considerazioni Finali
-
-Il progetto dimostra l'efficacia delle tecniche di machine learning e reti bayesiane nell'analisi predittiva delle malattie cardiache.
-
-### 11.3. Lavori Futuri
-
-Lavori futuri potrebbero includere l'implementazione di deep learning e la validazione clinica dei modelli sviluppati.
-
----
-
-## 12. Riferimenti
-
-- UCI Machine Learning Repository: [Cleveland Heart Disease Dataset](https://archive.ics.uci.edu/ml/datasets/Heart+Disease)
-  
+- **Pre-Split Feature Selection & Tuning Leakage:** `StandardScaler`, `PolynomialFeatures(degree=2)`, supervised `RFE`, and `GridSearchCV` are fit on the full `297`-row dataset prior to the `80/20` train/test evaluation split, introducing optimistic data-leakage bias into the reported test metrics (even though `SMOTE` itself is applied inside an `imblearn` pipeline during classification).
+- **Continuous Variables in Discrete Bayesian Estimation:** In the Bayesian network section, `pgmpy`'s discrete `BayesianEstimator(prior_type="BDeu")` is fit on undiscretized continuous columns (`age`, `chol`, `trestbps`), resulting in a sparse state table and an uninformative `0.50 / 0.50` posterior on unseen continuous query combinations.
+- **Educational Scope:** Coursework archive only — **not** a clinically validated cardiovascular risk prediction model. No standalone open-source `LICENSE` file is bundled in this repository.

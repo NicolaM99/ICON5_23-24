@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Heart Disease Analysis — Supervised classification &amp; probabilistic modeling</title>
+  <desc id="svg-desc">Academic coursework banner for Heart Disease Analysis showing statistical bars and trend curve.</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="#0b1120"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+  <g font-family="'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, 'DejaVu Sans', sans-serif">
+    <rect x="64" y="105" width="5" height="24" fill="#2dd4bf"/>
+    <text x="82" y="124" font-size="18" font-weight="600" letter-spacing="3" fill="#2dd4bf">ACADEMIC COURSEWORK · MACHINE LEARNING</text>
+    <text x="64" y="230" font-size="62" font-weight="bold" fill="#f1f5f9">Heart Disease Analysis</text>
+    <text x="64" y="290" font-size="23" fill="#cbd5e1">Supervised classification &amp; probabilistic modeling</text>
+    <text x="64" y="452" font-size="16" font-weight="500" letter-spacing="2" fill="#94a3b8">NICOLA MASTROMARINO</text>
+  </g>
+  <g transform="translate(1220,135)">
+      <g fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M65 220V170H95V220M135 220V150H165V220M205 220V95H235V220" fill="#111827"/>
+        <path d="M25 15V220H305"/>
+        <path d="M45 180L110 130L170 150L235 65L295 35" stroke="#38bdf8" stroke-width="3.5"/>
+      </g>
+    </g>
+</svg>
