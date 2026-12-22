@@ -1,6 +1,6 @@
 ![Heart Disease Analysis — Supervised classification and probabilistic modeling](docs/assets/cover.png)
 
-# Heart Disease Analysis (`ICON5_23-24`)
+# Heart Disease Machine Learning Analysis
 
 Academic Machine Learning and Knowledge Engineering coursework project (*Ingegneria della Conoscenza*, Academic Year 2023–2024, University of Bari Aldo Moro) exploring tabular classification, unsupervised clustering, and Bayesian network modeling on the UCI Cleveland Heart Disease dataset.
 
@@ -26,8 +26,8 @@ Developed by **Nicola Mastromarino**, this educational study investigates classi
 ## Reproduction
 
 ```bash
-git clone https://github.com/NicolaM99/ICON5_23-24.git
-cd ICON5_23-24/HeartDiseaseAnalysis
+git clone https://github.com/NicolaM99/heart-disease-machine-learning.git
+cd heart-disease-machine-learning/HeartDiseaseAnalysis
 python -m venv .venv
 # Activate the virtual environment, then install dependencies:
 pip install -r requirements.txt
