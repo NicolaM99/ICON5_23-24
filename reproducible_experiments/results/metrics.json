@@ -1,0 +1,285 @@
+{
+  "provenance": {
+    "name": "UCI Heart Disease Dataset (Cleveland subset)",
+    "source_file": "HeartDiseaseAnalysis/data/processed_cleveland.data",
+    "authors": "Andras Janosi, William Steinbrunn, Matthias Pfisterer, Robert Detrano (1988)",
+    "doi": "10.24432/C52P4X",
+    "license": "CC BY 4.0",
+    "disclaimer": "Educational benchmark only. Not a medical device and not clinically validated for diagnosis, screening, or treatment decisions."
+  },
+  "experiment_config": {
+    "random_seed": 42,
+    "test_size": 0.2,
+    "cv_splits": 5,
+    "selection_metric": "roc_auc",
+    "missing_value_strategy": "Preserved as NaN and imputed strictly inside training folds (median for continuous, most_frequent for binary/categorical)"
+  },
+  "dataset_summary": {
+    "total_rows": 303,
+    "feature_count": 13,
+    "rows_with_missing_values": 6,
+    "missing_by_column": {
+      "ca": 4,
+      "thal": 2
+    },
+    "class_balance": {
+      "negative_0": 164,
+      "positive_1": 139
+    },
+    "train_rows": 242,
+    "test_rows": 61
+  },
+  "models": {
+    "logistic_regression": {
+      "label": "Logistic Regression",
+      "best_params": {
+        "classifier__C": 1.0
+      },
+      "cv_metrics": {
+        "accuracy": {
+          "mean": 0.8471088435374149,
+          "std": 0.009976921631744011
+        },
+        "precision": {
+          "mean": 0.8767529146045769,
+          "std": 0.054190324098361047
+        },
+        "recall": {
+          "mean": 0.783399209486166,
+          "std": 0.045917899546111016
+        },
+        "f1": {
+          "mean": 0.8245007436109558,
+          "std": 0.006866722884370779
+        },
+        "roc_auc": {
+          "mean": 0.9038658603875996,
+          "std": 0.013796089840683584
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.8852459016393442,
+        "precision": 0.8387096774193549,
+        "recall": 0.9285714285714286,
+        "f1": 0.8813559322033898,
+        "roc_auc": 0.9675324675324676,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              28,
+              5
+            ],
+            [
+              2,
+              26
+            ]
+          ],
+          "tn": 28,
+          "fp": 5,
+          "fn": 2,
+          "tp": 26
+        },
+        "probability_diagnostics": {
+          "min": 0.014645721158676966,
+          "max": 0.9892224508396473,
+          "mean": 0.5047461735055288,
+          "std": 0.3808488642522606,
+          "unique_rounded_2dp": 37
+        }
+      }
+    },
+    "random_forest": {
+      "label": "Random Forest",
+      "best_params": {
+        "classifier__max_depth": null,
+        "classifier__min_samples_leaf": 5,
+        "classifier__n_estimators": 100
+      },
+      "cv_metrics": {
+        "accuracy": {
+          "mean": 0.8304421768707483,
+          "std": 0.02132031829144874
+        },
+        "precision": {
+          "mean": 0.8468162393162393,
+          "std": 0.06466506761298159
+        },
+        "recall": {
+          "mean": 0.7826086956521738,
+          "std": 0.0794948037988884
+        },
+        "f1": {
+          "mean": 0.8077498093058733,
+          "std": 0.026339977752178178
+        },
+        "roc_auc": {
+          "mean": 0.903015663885229,
+          "std": 0.025379658126072385
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.9016393442622951,
+        "precision": 0.8666666666666667,
+        "recall": 0.9285714285714286,
+        "f1": 0.896551724137931,
+        "roc_auc": 0.9491341991341992,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              29,
+              4
+            ],
+            [
+              2,
+              26
+            ]
+          ],
+          "tn": 29,
+          "fp": 4,
+          "fn": 2,
+          "tp": 26
+        },
+        "probability_diagnostics": {
+          "min": 0.05025433205841176,
+          "max": 0.9890263442697653,
+          "mean": 0.48060315201855164,
+          "std": 0.29663891751600946,
+          "unique_rounded_2dp": 46
+        }
+      }
+    },
+    "gaussian_nb": {
+      "label": "Gaussian Naive Bayes",
+      "best_params": {
+        "classifier__var_smoothing": 0.1
+      },
+      "cv_metrics": {
+        "accuracy": {
+          "mean": 0.8343537414965987,
+          "std": 0.046280381980978134
+        },
+        "precision": {
+          "mean": 0.842709705753184,
+          "std": 0.06738620621224037
+        },
+        "recall": {
+          "mean": 0.791699604743083,
+          "std": 0.06940783490672202
+        },
+        "f1": {
+          "mean": 0.8136758893280632,
+          "std": 0.05077388571413416
+        },
+        "roc_auc": {
+          "mean": 0.90174318435188,
+          "std": 0.021437015291045577
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.8852459016393442,
+        "precision": 0.8387096774193549,
+        "recall": 0.9285714285714286,
+        "f1": 0.8813559322033898,
+        "roc_auc": 0.9761904761904763,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              28,
+              5
+            ],
+            [
+              2,
+              26
+            ]
+          ],
+          "tn": 28,
+          "fp": 5,
+          "fn": 2,
+          "tp": 26
+        },
+        "probability_diagnostics": {
+          "min": 4.90023705295475e-05,
+          "max": 0.9999970584181589,
+          "mean": 0.5052425148099331,
+          "std": 0.4606367688475093,
+          "unique_rounded_2dp": 20
+        }
+      }
+    },
+    "discretized_nb": {
+      "label": "Discretized Bayesian Classifier (KBins + BernoulliNB)",
+      "best_params": {
+        "classifier__alpha": 2.0,
+        "preprocess__continuous__discretizer__n_bins": 5
+      },
+      "cv_metrics": {
+        "accuracy": {
+          "mean": 0.8056122448979591,
+          "std": 0.022516197552097914
+        },
+        "precision": {
+          "mean": 0.80449577941838,
+          "std": 0.052633316133404925
+        },
+        "recall": {
+          "mean": 0.7735177865612648,
+          "std": 0.09648317688278028
+        },
+        "f1": {
+          "mean": 0.7826185115697311,
+          "std": 0.0350719991050932
+        },
+        "roc_auc": {
+          "mean": 0.8993648863214082,
+          "std": 0.018560207758685474
+        }
+      },
+      "test_metrics": {
+        "accuracy": 0.8852459016393442,
+        "precision": 0.8181818181818182,
+        "recall": 0.9642857142857143,
+        "f1": 0.8852459016393442,
+        "roc_auc": 0.962121212121212,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              27,
+              6
+            ],
+            [
+              1,
+              27
+            ]
+          ],
+          "tn": 27,
+          "fp": 6,
+          "fn": 1,
+          "tp": 27
+        },
+        "probability_diagnostics": {
+          "min": 7.470830814100887e-06,
+          "max": 0.9999990435940793,
+          "mean": 0.5234968066712814,
+          "std": 0.46719805039063567,
+          "unique_rounded_2dp": 19
+        }
+      }
+    }
+  }
+}

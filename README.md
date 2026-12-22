@@ -44,4 +44,13 @@ A review of [`HeartDiseaseAnalysis.ipynb`](HeartDiseaseAnalysis/HeartDiseaseAnal
 
 - **Pre-Split Feature Selection & Tuning Leakage:** `StandardScaler`, `PolynomialFeatures(degree=2)`, supervised `RFE`, and `GridSearchCV` are fit on the full `297`-row dataset prior to the `80/20` train/test evaluation split, introducing optimistic data-leakage bias into the reported test metrics (even though `SMOTE` itself is applied inside an `imblearn` pipeline during classification).
 - **Continuous Variables in Discrete Bayesian Estimation:** In the Bayesian network section, `pgmpy`'s discrete `BayesianEstimator(prior_type="BDeu")` is fit on undiscretized continuous columns (`age`, `chol`, `trestbps`), resulting in a sparse state table and an uninformative `0.50 / 0.50` posterior on unseen continuous query combinations.
-- **Educational Scope:** Coursework archive only — **not** a clinically validated cardiovascular risk prediction model. No standalone open-source `LICENSE` file is bundled in this repository.
+- **Educational Scope:** Coursework archive only — **not** a medical device or clinically validated cardiovascular risk prediction model. No standalone open-source `LICENSE` file is bundled in this repository.
+
+---
+
+## Leak-Free Reproducible Benchmark (`reproducible_experiments/`)
+
+To address the methodological caveats above while keeping the original coursework archive in `HeartDiseaseAnalysis/` completely untouched, [`reproducible_experiments/`](reproducible_experiments/README.md) provides a clean, deterministic `scikit-learn` pipeline (`seed=42`, stratified `80/20` split before any preprocessing, `ColumnTransformer` + `Pipeline`, 5-fold Stratified CV `GridSearchCV` inside training only, and both `GaussianNB` and fold-discretized `KBinsDiscretizer + BernoulliNB` Bayesian baselines) with automated no-leakage tests (`pytest`).
+
+- **Why metrics differ from the historical notebook:** Historical holdout accuracies reflected pre-split scaling/RFE/tuning leakage and dropped `6` rows globally; the leak-free pipeline evaluates 5-fold CV mean ± std strictly inside the `242`-row training split (`CV Accuracy 0.806–0.847`, `CV ROC-AUC 0.899–0.904`) before a single untouched evaluation on the `61`-row holdout split. See [`reproducible_experiments/results/metrics_summary.md`](reproducible_experiments/results/metrics_summary.md) for full tables and confusion matrices.
+- **Not a medical device:** Both the archived notebook and `reproducible_experiments/` are strictly educational benchmarks and are **not** clinically validated.
